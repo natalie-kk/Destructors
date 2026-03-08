@@ -11,6 +11,107 @@ using namespace std;
 //возможность добавлять новых абонентов, удалять абонентов, искать абонентов по ФИО, 
 //показывать всех абонентов, сохранять информацию в файл и загружать из файла.
 
+char* Abonnent::copy_s(char*& dest, int size, const char* source)
+{
+	size += 1;
+	if (dest)
+		delete[] dest;
+	dest = new char[size];
+	strcpy_s(dest, size, source);
+	return dest;
+}
+
+Abonnent** Abonnent::AddNew(Abonnent**& abonnents, int& size)
+{
+	if (abonnents == nullptr)
+		return nullptr;
+	Abonnent** temp = new Abonnent*[size + 1];
+	for (int i = 0; i < size; i++)
+		temp[i] = abonnents[i];
+	temp[size] = new Abonnent();
+	temp[size]->Input();
+	delete[]abonnents;
+	abonnents = temp;
+	size++;
+	return abonnents;
+}
+
+Abonnent** Abonnent::RemoveEl(Abonnent**& abonnents, int& size, int index)
+{
+	if (abonnents==nullptr)
+		return nullptr;
+	Abonnent** temp = new Abonnent*[size - 1];
+	int count = 0;
+	for (int i = 0; i < size; i++) {
+		if (i == index)
+			count = 1;
+		temp[i] = abonnents[i - count];
+	}
+	size--;
+	delete[] abonnents;
+	abonnents = temp;
+	return abonnents;
+}
+
+int Abonnent::SearchInd(Abonnent**& abonnents, const int& size, char* userName, char* userSrn)
+{
+	if (size == 0)
+		return -1;
+	for (int i = 0; i < size; i++) {
+		if (strcmp((*abonnents)->name, userName) == 0)
+			if (strcmp((*abonnents)->surname, userSrn) == 0)
+				return i;
+	}
+	return -1;
+}
+
+void Abonnent::Input()
+{
+	char temp[30];
+	do {
+		cout << "Input surname: ";
+		cin >> temp;
+		if (strlen(temp) > 29)
+			cout << "Too many symbols. Must be less than 29" << endl;
+	} while (strlen(temp) > 29);
+	copy_s(surname, strlen(temp), temp);
+	do {
+		cout << "Input name: ";
+		cin >> temp;
+		if (strlen(temp) > 29)
+			cout << "Too many symbols. Must be less than 29" << endl;
+	} while (strlen(temp) > 29);
+	copy_s(name, strlen(temp), temp);
+	do {
+		cout << "Input mobilphone: ";
+		cin >> temp;
+		if (strlen(temp) > 13)
+			cout << "Too many symbols. Must be 13" << endl;
+	} while (strlen(temp) > 13);
+	copy_s(mobileph, strlen(temp), temp);
+	do {
+		cout << "Input workphone: ";
+		cin >> temp;
+		if (strlen(temp) > 13)
+			cout << "Too many symbols. Must be 13" << endl;
+	} while (strlen(temp) > 13);
+	copy_s(workph, strlen(temp), temp);
+	do {
+		cout << "Input homephone: ";
+		cin >> temp;
+		if (strlen(temp) > 13)
+			cout << "Too many symbols. Must be 13" << endl;
+	} while (strlen(temp) > 13);
+	copy_s(homeph, strlen(temp), temp);
+	do {
+		cout << "Input extra Information: ";
+		cin >> temp;
+		if (strlen(temp) > 29)
+			cout << "Too many symbols. Must be 29 tops" << endl;
+	} while (strlen(temp) > 29);
+	copy_s(extraInfo, strlen(temp), temp);
+}
+
 Abonnent::Abonnent()
 {
 	const int size = 8;
@@ -23,7 +124,12 @@ Abonnent::Abonnent()
 }
 Abonnent::Abonnent(const char* sn, const char* n, const char* mp, const char* wp, const char* hp, const char* info)
 {
-
+	copy_s(surname, strlen(sn), sn);
+	copy_s(name, strlen(n), n);
+	copy_s(mobileph, strlen(mp), mp);
+	copy_s(workph, strlen(wp), wp);
+	copy_s(homeph, strlen(hp), hp);
+	copy_s(extraInfo, strlen(info), info);
 }
 
 Abonnent::~Abonnent()

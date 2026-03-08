@@ -13,8 +13,7 @@ using namespace std;
 
 
 //Предоставьте пользователю возможность добавлять новых абонентов, удалять абонентов, искать абонентов по ФИО, 
-//показывать всех абонентов, сохранять информацию в файл и загружать из файла.
-
+//показывать всех абонентов.
 
 int main()
 {
@@ -30,30 +29,59 @@ int main()
     abonnents[4] = new Abonnent{ "Black","Mark","+380773664553","+380694141719","+380504588890", "CEO" };
     int userChoice = 0;
     char menu[] = "Menu:\n1.Add new\n2.Remove\n3.Search\n4.Show all\n0.Exit\n";
-    cout << menu;
     do {
+        cout << menu;
         cout << "Input your choice: ";
         cin >> userChoice;
         if ((userChoice < 0) || (userChoice > 4))
             cout << "Wrong input! Try again!\n";
         switch (userChoice) {
-        case 1:
+        case 1:{
+            abonnents = abonnents[0]->AddNew(abonnents, size);
+            break;
+        }
+        case 2:{
+            int index = 0;
+            cout << "Choose an element you want to remove: ";
+            cin >> index;
+            if (index < 0 || index >= size)
+                cout << "Wrong index. Try again!";
+            else
+                abonnents = abonnents[0]->RemoveEl(abonnents, size, index);
+            break;
+        }
+        case 3:{
+            char userName[] = "Nataliia";
+            char userSrn[] = "Tkachenko";
+            int index = 0;
+            index = Abonnent::SearchInd(abonnents, size, userName, userSrn);
+            if (index == -1) {
+                if (size == 0)
+                    cout << "Size = 0. Error!\n";
+                else
+                    cout << "Index is out of rande\n";
+            }
+            else{
+                cout << "The number = " << index << endl << "Info:\n";
+                abonnents[index]->Output();
+            }
 
             break;
-        case 2:
-
+        }
+        case 4:{
+            for (int i = 0; i < size; i++) {
+                cout << "#" << i << endl;
+                abonnents[i]->Output();
+            }
             break;
-        case 3:
-
-            break;
-        case 4:
-            for (int i = 0; i < size; i++)
-                abonnents[i].Output();
-            break;
+        }
         default:
             cout << "Good bye!\n";
    
         }
-    } while ((userChoice < 0) || (userChoice > 4));
+    } while (userChoice!=0);
+    for (int i = 0; i < size; i++)
+        delete abonnents[i];
+    delete[] abonnents;
 }
 

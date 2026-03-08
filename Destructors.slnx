@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Destructors/Destructors.vcxproj" />
+  <Project Path="Destructors/Destructors.vcxproj" Id="100992f6-ddad-4b37-859f-4974f8e11c8d" />
 </Solution>
